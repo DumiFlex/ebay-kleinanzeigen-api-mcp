@@ -19,13 +19,11 @@ COPY README.MD README.md
 COPY src ./src
 
 # Install dependencies with UV
-RUN uv venv .venv && \
-    uv pip install --python .venv/bin/python -e . && \
-    uv pip install --python .venv/bin/python playwright
+# Install Playwright browsers
+RUN .venv/bin/python -m playwright install chromium
 
 # Install Playwright browsers
-RUN .venv/bin/python -m playwright install chromium && \
-    .venv/bin/python -m playwright install-deps chromium
+RUN .venv/bin/python -m playwright install chromium
 
 # Runtime stage
 FROM python:3.11-slim
