@@ -19,8 +19,9 @@ COPY README.MD README.md
 COPY src ./src
 
 # Install dependencies with UV
-# Install Playwright browsers
-RUN .venv/bin/python -m playwright install chromium
+RUN uv venv .venv && \
+    uv pip install --python .venv/bin/python -e . && \
+    uv pip install --python .venv/bin/python playwright
 
 # Install Playwright browsers
 RUN .venv/bin/python -m playwright install chromium
