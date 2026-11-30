@@ -22,7 +22,7 @@ COPY src ./src
 # Install dependencies with UV
 RUN uv venv .venv && \
     uv pip install --python .venv/bin/python -e . && \
-    uv pip install --python .venv/bin/python playwright
+    uv pip install --python .venv/bin/python playwright "mcp<2"
 
 # Install Playwright browsers
 RUN .venv/bin/python -m playwright install chromium && \
